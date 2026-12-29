@@ -1,19 +1,32 @@
 # Marine Geodesy
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 11.2.12.
+A small web app that matches GPS coordinates with echo sounder depths by time and saves them in one file. The screens are in Bulgarian. The project is finished and archived.
 
-## Development server
+## What it does
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The app will automatically reload if you change any of the source files.
+1. Reads a file with coordinates (time, X, Y) and a file with depths (number, time, depth).
+2. Corrects the difference between the two clocks and finds the first depth with the same time. From there on it pairs the rows one by one.
+3. Adds the depth at which the echo sounder antenna sits under the water. For inland waters it also uses the base elevation.
+4. Saves a file with the number, Y, X and the height of each point.
 
-## Code scaffolding
+Everything runs in the browser. The files are not sent anywhere.
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+## Input files
 
-## Build
+Both are `.csv` or `.txt` files with one point on each line, three spaces between the columns and Windows line ends (CRLF).
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory. Use the `--prod` flag for a production build.
+| File | Columns | Time |
+|---|---|---|
+| Coordinates | time, X, Y | `hh:mm:ss` |
+| Depths | number, time, depth | `hh mm ss` |
 
-## Further help
+## Run it
 
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+It is built with Angular 12.
+
+```bash
+npm install
+npm start
+```
+
+Then open `http://localhost:4200/`. `npm run build` puts the finished app in `dist/`.
